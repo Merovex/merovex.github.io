@@ -77,9 +77,13 @@ Stimulus.register("ship-name", class extends Controller {
     const second = this.sample(nouns);
     this.listTarget.replaceChildren(...first.map((adjective, i) => {
       const item = document.createElement("li");
-      const button = this.button("name", `${adjective} ${second[i]}`, "copy");
-      button.title = "Copy to clipboard";
-      item.appendChild(button);
+      const name = document.createElement("span");
+      name.className = "name";
+      name.textContent = `${adjective} ${second[i]}`;
+      const button = this.button("copy", "Copy", "copy");
+      button.dataset.shipNameTextParam = name.textContent;
+      button.setAttribute("aria-label", `Copy ${name.textContent}`);
+      item.append(name, button);
       return item;
     }));
   }
@@ -92,8 +96,12 @@ Stimulus.register("ship-name", class extends Controller {
 
   async copy(event) {
     const button = event.currentTarget;
-    await navigator.clipboard.writeText(button.textContent);
+    await navigator.clipboard.writeText(event.params.text);
     button.classList.add("copied");
-    setTimeout(() => button.classList.remove("copied"), 1200);
+    button.textContent = "Copied";
+    setTimeout(() => {
+      button.classList.remove("copied");
+      button.textContent = "Copy";
+    }, 1200);
   }
 });

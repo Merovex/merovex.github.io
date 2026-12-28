@@ -3,7 +3,7 @@ layout: tool
 order: 52
 title: Ship Name Generator
 description: "Generate starship names by faction and ship class, from cheerful Bloc freighters to ominous Hegemon
-capital ships. Rolls six names at a time; click any name to copy it."
+capital ships. Rolls six names at a time; copy any name with one click."
 ---
 <script type="module" src="/assets/controllers/ship_name_controller.js"></script>
 
@@ -19,26 +19,31 @@ capital ships. Rolls six names at a time; click any name to copy it."
   .shipnames button { font: inherit; color: inherit; cursor: pointer; border: 1px solid var(--line); transition: background-color 0.15s ease, color 0.15s ease; }
   .shipnames button.pill { padding: 0.375rem 0.75rem; border-radius: 9999px; line-height: 1.2; text-transform: capitalize; }
   .shipnames button.roll { padding: 0.5rem 1.5rem; border-radius: 9999px; font-weight: 600; box-shadow: 0 0 0 2px var(--accent); }
-  .shipnames button.name { width: 100%; padding: 0.75rem 1rem; border-radius: 0.375rem; font-size: 1.15rem; text-align: center; }
+  .shipnames button.copy { flex: none; min-width: 5.5rem; padding: 0.375rem 0.75rem; border-radius: 9999px; font-size: 0.875rem; line-height: 1.2; }
   .shipnames button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  .shipnames button.name:hover { border-color: var(--accent); }
   .shipnames button.roll:hover,
   .shipnames button.pill[aria-pressed="true"],
-  .shipnames button.name.copied { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-  .shipnames button.pill:hover { border-color: var(--accent); }
+  .shipnames button.copy.copied { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .shipnames button.pill:hover,
+  .shipnames button.copy:hover { border-color: var(--accent); }
 
   .shipnames ul.names {
     list-style: none; padding: 0; margin: 0 0 2rem;
     display: grid; grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr)); gap: 0.5rem;
   }
-  .shipnames ul.names li { margin: 0; padding: 0; max-inline-size: none; }
+  .shipnames ul.names li {
+    display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+    margin: 0; padding: 0.625rem 0.75rem 0.625rem 1rem; max-inline-size: none;
+    border: 1px solid var(--line); border-radius: 0.375rem;
+  }
+  .shipnames .name { min-width: 0; font-size: 1.15rem; overflow-wrap: anywhere; }
   .shipnames .center { text-align: center; margin-bottom: 2.5rem; }
 </style>
 
 <aside class="mb-4 prosed md:prose-lg">
   <p>
     Pick a faction and a ship class to roll six names at a time. Each pairing draws on its own word lists, so a
-    Bloc freighter won't sound like a Hegemon destroyer. Click any name to copy it.
+    Bloc freighter won't sound like a Hegemon destroyer. Use the Copy button next to a name to put it on your clipboard.
   </p>
 </aside>
 
