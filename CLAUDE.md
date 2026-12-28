@@ -63,6 +63,7 @@ Most controllers self-start the Stimulus application with `window.Stimulus = App
 - Typography: Atkinson Hyperlegible (body), Fjalla One and Outfit (headings) — see `assets/fonts.css`
 - Utility-style classes are hand-defined in `assets/site.css`; classes referenced only from JS controllers must exist there (nothing scans/generates them)
 - Calculator-style tools (travel, orbital, UWP translator) share `assets/calculator.css`: a `.calc` wrapper that breaks out of the tool column, with cards, fields, stat tiles, a big headline number and reference tables, built only on site tokens and contrast-checked to WCAG AA. Each page links it and keeps only its own diagram styles in a page `<style>` block. Reuse it for new calculators.
+- Name generators (ship names, Bloc names) share `assets/name-generator.css` (`.namegen`) and `assets/js/name_list.js` (random picks, names with Copy buttons). Reuse them for new name generators.
 - World sizes come from `assets/js/traveller_worlds.js`: the Classic, Mongoose, T5 and Cepheus size tables (gravity where the ruleset gives it, T5 gas giants converted from miles), the UWP parser, and the remembered ruleset choice. The two calculators and the UWP Translator import it.
 
 ### Jekyll Collections
@@ -81,7 +82,7 @@ Most controllers self-start the Stimulus application with `window.Stimulus = App
 Every page in `_tools/` must share the same basic view. No tool gets its own look.
 
 - **Layout:** `layout: tool` (back link, centered title), then the intro in `<aside class="mb-4 prosed md:prose-lg">`, then the tool. Don't hide the layout's title or add a custom page header. Dashboard-style tools (Travel, Orbital, UWP Translator) may use the wide `.calc` layout from `assets/calculator.css`. That's the only sanctioned variation.
-- **Colors:** site tokens only (`--surface-*`, `--text-*`, `--gray-*`, `--primary-*` in `assets/site.css`, or the `.calc` tokens in `assets/calculator.css`). No self-contained palettes, and no panels that ignore the theme (Stellar Drift's console was brought into line for this).
+- **Colors:** one standard accent for every tool: `--accent` (fills, rings), `--accent-ink` (text on it), `--accent-text` (accent-colored text), plus `--line` and `--line-strong`, all set per theme in `assets/site.css`. Never redefine them in a page. Otherwise site tokens only (`--surface-*`, `--text-*`, `--gray-*`, `--primary-*` in `assets/site.css`, or the `.calc` tokens in `assets/calculator.css`). No self-contained palettes, and no panels that ignore the theme (Stellar Drift's console was brought into line for this).
 - **Theme:** every tool must work in both light and dark mode (`:root[data-color-scheme="dark"]`). Nothing may stay dark in light mode, or the reverse.
 - **Contrast:** all text must meet WCAG AA in both themes: 4.5:1, or 3:1 for large text (24px+, or 18.66px+ bold). Count opacity and translucent backgrounds. Don't dim text with `opacity` below what passes. Text on an accent fill uses an ink color: white on deep accents, near-black on the bright dark-mode accents. Accent-colored text needs a shade that passes on its actual background, including tinted rows.
 - **Phones:** no horizontal scroll at 320px or 390px. Hover-only UI must also work by tap.

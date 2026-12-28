@@ -17,9 +17,6 @@ distributes the spine's clicks on a plant / nudge / tag rhythm."
   /* Self-contained styles — no Tailwind build required. Adapts to the site's
      light/dark theme via :root[data-color-scheme="dark"] and currentColor.
      Shares the visual language of the Episode Plot Generator tool. */
-  .cstory { --accent: #b45309; --accent-ink: #fff; --accent-text: #78350f; --line: rgba(127, 127, 127, 0.25); }
-  :root[data-color-scheme="dark"] .cstory { --accent: #f59e0b; --accent-ink: var(--gray-950); --accent-text: #fcd34d; }
-
   .cstory .dials { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.5rem; margin-bottom: 1.5rem; font-size: 0.875rem; }
   .cstory .dial { display: flex; align-items: center; gap: 0.5rem; }
   .cstory .dial-label { font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.6; }
@@ -91,14 +88,12 @@ distributes the spine's clicks on a plant / nudge / tag rhythm."
   }
 
   /* ── Season Shaper ──────────────────────────────────────────────────────
-     Shares the page's theme hooks. Distinct accent (teal) so the two tools
-     read as siblings, not the same widget. A/B/C tracks are colour-coded. */
+     Uses the site accent. The A/B/C tracks are color-coded. */
   .shaper {
-    --accent: #0f766e; --accent-ink: #fff; --accent-text: #115e59; --line: rgba(127, 127, 127, 0.25);
     --track-a: #0f766e; --track-b: #b45309; --track-c: #6d28d9;
   }
   :root[data-color-scheme="dark"] .shaper {
-    --accent: #2dd4bf; --accent-ink: var(--gray-950); --accent-text: #5eead4; --track-a: #2dd4bf; --track-b: #f59e0b; --track-c: #a78bfa;
+    --track-a: #2dd4bf; --track-b: #f59e0b; --track-c: #a78bfa;
   }
 
   .shaper .dials { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2rem; margin-bottom: 1.5rem; font-size: 0.875rem; }
@@ -172,8 +167,7 @@ distributes the spine's clicks on a plant / nudge / tag rhythm."
   .shaper hr.divider { border: 0; border-top: 1px solid var(--line); margin: 3.5rem 0; }
 
   /* Shape export: one button that copies the whole page as a prompt */
-  .shape-export { --accent: #0f766e; --accent-ink: #fff; --accent-text: #115e59; text-align: center; margin: 2.5rem 0 0; }
-  :root[data-color-scheme="dark"] .shape-export { --accent: #2dd4bf; --accent-ink: var(--gray-950); --accent-text: #5eead4; }
+  .shape-export { text-align: center; margin: 2.5rem 0 0; }
   .shape-export button {
     border: 1px solid currentColor; border-radius: 9999px; background: transparent; color: inherit;
     cursor: pointer; font: inherit; font-weight: 600; line-height: 1.2; padding: 0.6rem 1.75rem;

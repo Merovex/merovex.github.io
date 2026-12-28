@@ -10,10 +10,10 @@
   --tc-text: var(--text-1);
   --tc-muted: var(--text-2);
   --tc-faint: var(--gray-600);
-  --tc-accent: var(--primary-600);
+  --tc-accent: var(--accent);
   --tc-chart: var(--primary-600);
-  --tc-accent-text: var(--primary-600);
-  --tc-accent-ink: #fff;
+  --tc-accent-text: var(--accent-text);
+  --tc-accent-ink: var(--accent-ink);
   --tc-accent-deep: var(--primary-700);
   --tc-accent-deep-ink: #fff;
   --tc-coast: var(--gray-200);
@@ -30,7 +30,6 @@
   --tc-card: var(--surface-2);
   --tc-well: var(--surface-1);
   --tc-faint: var(--gray-400);
-  --tc-accent-text: var(--primary-300);
   --tc-chart: var(--primary-400);
   --tc-coast: var(--gray-800);
 }
