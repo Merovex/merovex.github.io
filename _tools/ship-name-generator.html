@@ -1,0 +1,68 @@
+---
+layout: tool
+order: 52
+title: Ship Name Generator
+description: "Generate starship names by faction and ship class, from cheerful Bloc freighters to ominous Hegemon
+capital ships. Rolls six names at a time; click any name to copy it."
+---
+<script type="module" src="/assets/controllers/ship_name_controller.js"></script>
+
+<style>
+  .shipnames { --accent: var(--primary-600); --accent-ink: #fff; --line: var(--gray-500); }
+  :root[data-color-scheme="dark"] .shipnames { --accent: var(--primary-400); --accent-ink: var(--gray-950); }
+
+  .shipnames .dials { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; margin-block: 1.5rem; font-size: 0.875rem; }
+  .shipnames .dial { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem; }
+  .shipnames .dial-label { font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-2); }
+  .shipnames .pillrow { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem; }
+
+  .shipnames button { font: inherit; color: inherit; cursor: pointer; border: 1px solid var(--line); transition: background-color 0.15s ease, color 0.15s ease; }
+  .shipnames button.pill { padding: 0.375rem 0.75rem; border-radius: 9999px; line-height: 1.2; text-transform: capitalize; }
+  .shipnames button.roll { padding: 0.5rem 1.5rem; border-radius: 9999px; font-weight: 600; box-shadow: 0 0 0 2px var(--accent); }
+  .shipnames button.name { width: 100%; padding: 0.75rem 1rem; border-radius: 0.375rem; font-size: 1.15rem; text-align: center; }
+  .shipnames button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .shipnames button.name:hover { border-color: var(--accent); }
+  .shipnames button.roll:hover,
+  .shipnames button.pill[aria-pressed="true"],
+  .shipnames button.name.copied { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .shipnames button.pill:hover { border-color: var(--accent); }
+
+  .shipnames ul.names {
+    list-style: none; padding: 0; margin: 0 0 2rem;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr)); gap: 0.5rem;
+  }
+  .shipnames ul.names li { margin: 0; padding: 0; max-inline-size: none; }
+  .shipnames .center { text-align: center; margin-bottom: 2.5rem; }
+</style>
+
+<aside class="mb-4 prosed md:prose-lg">
+  <p>
+    Pick a faction and a ship class to roll six names at a time. Each pairing draws on its own word lists, so a
+    Bloc freighter won't sound like a Hegemon destroyer. Click any name to copy it.
+  </p>
+</aside>
+
+<div class="shipnames" data-controller="ship-name">
+  <script type="application/json" data-ship-name-target="data">{{ site.data.bloc_names | jsonify }}</script>
+
+  <div class="dials">
+    <div class="dial" role="group" aria-label="Faction">
+      <span class="dial-label">Faction</span>
+      <div class="pillrow" data-ship-name-target="factions"></div>
+    </div>
+    <div class="dial" role="group" aria-label="Civilian ship class" data-ship-name-target="dial" data-role="civilian">
+      <span class="dial-label">Civilian</span>
+      <div class="pillrow"></div>
+    </div>
+    <div class="dial" role="group" aria-label="Military ship class" data-ship-name-target="dial" data-role="military">
+      <span class="dial-label">Military</span>
+      <div class="pillrow"></div>
+    </div>
+  </div>
+
+  <ul class="names" aria-live="polite" data-ship-name-target="list"></ul>
+
+  <div class="center">
+    <button type="button" class="roll" data-action="ship-name#roll">Generate 6 Names</button>
+  </div>
+</div>
