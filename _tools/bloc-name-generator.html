@@ -1,0 +1,50 @@
+---
+layout: tool
+order: 54
+title: Bloc Name Generator
+description: "Generate character names for the Concord, the Bloc and the Hegemon, male or female. Rolls six names at a
+time; copy any name with one click."
+---
+<script type="module" src="/assets/controllers/bloc_name_controller.js"></script>
+<link rel="stylesheet" href="/assets/name-generator.css">
+
+<aside class="mb-4 prosed md:prose-lg">
+  <p>
+    Pick a faction to roll six character names at a time, male, female or a mix. Each faction has its own first names
+    and surnames. Use the Copy button next to a name to put it on your clipboard.
+  </p>
+</aside>
+
+<div class="namegen" data-controller="bloc-name">
+  <script type="application/json" data-bloc-name-target="data">{{ site.data.bloc_people | jsonify }}</script>
+
+  <div class="dials">
+    <div class="dial" role="group" aria-label="Faction">
+      <span class="dial-label">Faction</span>
+      <div class="pillrow">
+        {% for f in site.data.bloc_people %}
+          <button type="button" class="pill" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
+            data-bloc-name-target="factionPill" data-action="bloc-name#setFaction"
+            data-bloc-name-key-param="{{ f[0] }}">{{ f[0] }}</button>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="dial" role="group" aria-label="First name">
+      <span class="dial-label">First name</span>
+      <div class="pillrow">
+        {% assign forms = "any,female,male" | split: "," %}
+        {% for f in forms %}
+          <button type="button" class="pill" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
+            data-bloc-name-target="formPill" data-action="bloc-name#setForm"
+            data-bloc-name-key-param="{{ f }}">{{ f }}</button>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <ul class="names" aria-live="polite" data-bloc-name-target="list"></ul>
+
+  <div class="center">
+    <button type="button" class="roll" data-action="bloc-name#roll">Generate 6 Names</button>
+  </div>
+</div>

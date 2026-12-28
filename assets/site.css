@@ -83,6 +83,14 @@
   --brand: var(--primary-500);
   --link: var(--blue-700);
   --border-subtle: var(--gray-100);
+
+  /* Standard accent for every tool: buttons, selected pills, highlights.
+     Pages use these; they don't define their own. Checked to WCAG AA. */
+  --accent: var(--primary-600);       /* fills, rings, accent borders */
+  --accent-ink: #fff;                 /* text on an --accent fill */
+  --accent-text: var(--primary-700);  /* accent-colored text */
+  --line: rgba(127, 127, 127, 0.25);  /* dividers */
+  --line-strong: var(--gray-500);     /* control outlines */
 }
 
 :root[data-color-scheme="dark"] {
@@ -93,6 +101,9 @@
   --text-2: var(--gray-400);
   --link: var(--blue-400);
   --border-subtle: var(--gray-700);
+  --accent: var(--primary-400);
+  --accent-ink: var(--gray-950);
+  --accent-text: var(--primary-300);
 }
 
 /* ---------------------------------------------------------------------

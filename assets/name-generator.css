@@ -1,0 +1,29 @@
+/* Shared look for the name generators (ship names, Bloc names). Scoped to .namegen;
+   site tokens only, adapts to the light/dark theme. */
+.namegen .dials { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; margin-block: 1.5rem; font-size: 0.875rem; }
+.namegen .dial { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem; }
+.namegen .dial-label { font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-2); }
+.namegen .pillrow { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem; }
+
+.namegen button { font: inherit; color: inherit; cursor: pointer; border: 1px solid var(--line-strong); transition: background-color 0.15s ease, color 0.15s ease; }
+.namegen button.pill { padding: 0.375rem 0.75rem; border-radius: 9999px; line-height: 1.2; text-transform: capitalize; }
+.namegen button.roll { padding: 0.5rem 1.5rem; border-radius: 9999px; font-weight: 600; box-shadow: 0 0 0 2px var(--accent); }
+.namegen button.copy { flex: none; min-width: 5.5rem; padding: 0.375rem 0.75rem; border-radius: 9999px; font-size: 0.875rem; line-height: 1.2; }
+.namegen button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.namegen button.roll:hover,
+.namegen button.pill[aria-pressed="true"],
+.namegen button.copy.copied { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.namegen button.pill:hover,
+.namegen button.copy:hover { border-color: var(--accent); }
+
+.namegen ul.names {
+  list-style: none; padding: 0; margin: 0 0 2rem;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr)); gap: 0.5rem;
+}
+.namegen ul.names li {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+  margin: 0; padding: 0.625rem 0.75rem 0.625rem 1rem; max-inline-size: none;
+  border: 1px solid var(--line-strong); border-radius: 0.375rem;
+}
+.namegen .name { min-width: 0; font-size: 1.15rem; overflow-wrap: anywhere; }
+.namegen .center { text-align: center; margin-bottom: 2.5rem; }

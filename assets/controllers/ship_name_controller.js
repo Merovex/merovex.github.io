@@ -1,4 +1,5 @@
 import { Application, Controller } from "https://unpkg.com/@hotwired/stimulus/dist/stimulus.js"
+import { sample, showNames } from "/assets/js/name_list.js"
 window.Stimulus = window.Stimulus || Application.start()
 // Connects to data-controller="ship-name"
 // Adjective + noun ship names for a faction and ship class. The word lists live in
@@ -73,35 +74,7 @@ Stimulus.register("ship-name", class extends Controller {
   // No word repeats within a block of names.
   roll() {
     const { adjectives, nouns } = this.fleets[this.faction][this.role][this.shipClass];
-    const first = this.sample(adjectives);
-    const second = this.sample(nouns);
-    this.listTarget.replaceChildren(...first.map((adjective, i) => {
-      const item = document.createElement("li");
-      const name = document.createElement("span");
-      name.className = "name";
-      name.textContent = `${adjective} ${second[i]}`;
-      const button = this.button("copy", "Copy", "copy");
-      button.dataset.shipNameTextParam = name.textContent;
-      button.setAttribute("aria-label", `Copy ${name.textContent}`);
-      item.append(name, button);
-      return item;
-    }));
-  }
-
-  sample(words) {
-    const pool = [...words];
-    return Array.from({ length: this.COUNT }, () =>
-      pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
-  }
-
-  async copy(event) {
-    const button = event.currentTarget;
-    await navigator.clipboard.writeText(event.params.text);
-    button.classList.add("copied");
-    button.textContent = "Copied";
-    setTimeout(() => {
-      button.classList.remove("copied");
-      button.textContent = "Copy";
-    }, 1200);
+    const second = sample(nouns, this.COUNT);
+    showNames(this.listTarget, sample(adjectives, this.COUNT).map((adjective, i) => `${adjective} ${second[i]}`));
   }
 });

@@ -7,38 +7,7 @@ capital ships. Rolls six names at a time; copy any name with one click."
 ---
 <script type="module" src="/assets/controllers/ship_name_controller.js"></script>
 
-<style>
-  .shipnames { --accent: var(--primary-600); --accent-ink: #fff; --line: var(--gray-500); }
-  :root[data-color-scheme="dark"] .shipnames { --accent: var(--primary-400); --accent-ink: var(--gray-950); }
-
-  .shipnames .dials { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; margin-block: 1.5rem; font-size: 0.875rem; }
-  .shipnames .dial { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem; }
-  .shipnames .dial-label { font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-2); }
-  .shipnames .pillrow { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem; }
-
-  .shipnames button { font: inherit; color: inherit; cursor: pointer; border: 1px solid var(--line); transition: background-color 0.15s ease, color 0.15s ease; }
-  .shipnames button.pill { padding: 0.375rem 0.75rem; border-radius: 9999px; line-height: 1.2; text-transform: capitalize; }
-  .shipnames button.roll { padding: 0.5rem 1.5rem; border-radius: 9999px; font-weight: 600; box-shadow: 0 0 0 2px var(--accent); }
-  .shipnames button.copy { flex: none; min-width: 5.5rem; padding: 0.375rem 0.75rem; border-radius: 9999px; font-size: 0.875rem; line-height: 1.2; }
-  .shipnames button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  .shipnames button.roll:hover,
-  .shipnames button.pill[aria-pressed="true"],
-  .shipnames button.copy.copied { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-  .shipnames button.pill:hover,
-  .shipnames button.copy:hover { border-color: var(--accent); }
-
-  .shipnames ul.names {
-    list-style: none; padding: 0; margin: 0 0 2rem;
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr)); gap: 0.5rem;
-  }
-  .shipnames ul.names li {
-    display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
-    margin: 0; padding: 0.625rem 0.75rem 0.625rem 1rem; max-inline-size: none;
-    border: 1px solid var(--line); border-radius: 0.375rem;
-  }
-  .shipnames .name { min-width: 0; font-size: 1.15rem; overflow-wrap: anywhere; }
-  .shipnames .center { text-align: center; margin-bottom: 2.5rem; }
-</style>
+<link rel="stylesheet" href="/assets/name-generator.css">
 
 <aside class="mb-4 prosed md:prose-lg">
   <p>
@@ -47,7 +16,7 @@ capital ships. Rolls six names at a time; copy any name with one click."
   </p>
 </aside>
 
-<div class="shipnames" data-controller="ship-name">
+<div class="namegen" data-controller="ship-name">
   <script type="application/json" data-ship-name-target="data">{{ site.data.bloc_names | jsonify }}</script>
 
   <div class="dials">
