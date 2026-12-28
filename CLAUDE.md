@@ -10,16 +10,16 @@ This is a Jekyll-based personal website and blog for an author, featuring intera
 
 ### Starting Development
 ```bash
-yarn dev           # Runs bundle exec jekyll serve (see package.json)
+pnpm dev           # Runs bundle exec jekyll serve (see package.json)
 # OR
-bin/dev            # Shell script that runs `yarn dev`
+bin/dev            # Shell script that runs `pnpm dev`
 ```
 
 ### Available scripts (package.json)
 ```bash
-yarn jekyll       # bundle exec jekyll serve
-yarn dev          # bundle exec jekyll serve
-yarn build        # bundle exec jekyll build
+pnpm jekyll       # bundle exec jekyll serve
+pnpm dev          # bundle exec jekyll serve
+pnpm build        # bundle exec jekyll build
 ```
 
 ### Jekyll Commands

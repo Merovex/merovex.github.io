@@ -7,3 +7,4 @@ _site
 /vendor/cache/
 /vendor/gems/
 /vendor/ruby/
+node_modules
