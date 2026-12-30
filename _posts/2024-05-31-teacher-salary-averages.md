@@ -1,9 +1,9 @@
-
 ---
 layout: post
 title:  "Teacher Salaries Compared to National/State Averages"
-date:   2024-04-14 05:18:17 -0400
+date:   2024-05-31 05:18:17 -0400
 categories: jekyll update
+permalink: /2024/05/31/teacher-salary-averages.html
 ---
 
 The Average salary is for a teacher in that state. The Adjusted Salary adjusts to the mean salary across the US, for side-by-side comparison. The State Average is what the average single-employee income is for the state. The Comparison compares the average teacher's salary against the state average. When above 100 percent, the teacher is paid more than the average salaried employee in the state.

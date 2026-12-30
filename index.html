@@ -51,7 +51,7 @@ enabled: true
 </section>
 
 {% for post in paginator.posts %}
-{% unless post.categories contains 'unlisted' %}
+{% unless post.unlisted or post.categories contains 'unlisted' %}
 {% include post-card.html %}
 {% endunless %}
 {% endfor %}
@@ -70,7 +70,7 @@ enabled: true
   {% if paginator.next_page %}
   <a href="{{ paginator.next_page_path }}" class="border border-gray-500 rounded-full px-4 py-2">See more posts »</a>
   {% else %}
-  <span class="next ">Next</span>
+  <span class="next hidden">Next</span>
   {% endif %}
 </div>
 
