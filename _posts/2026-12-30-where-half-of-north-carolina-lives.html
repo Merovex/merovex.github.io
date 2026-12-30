@@ -1,0 +1,47 @@
+---
+layout: post
+title: "Where Half of North Carolina Lives"
+date: 2026-12-30 09:28:00 -0500
+categories: maps
+excerpt: "In 1920, it took 28% of the state's land to hold half its people. By 2020, 9% was enough."
+---
+<link rel="stylesheet" href="/assets/population-map.css">
+<script type="module" src="/assets/controllers/population_map_controller.js"></script>
+
+<p>In 1920, it took 28% of the state's land to hold half its people. By 2020, 9% was enough. Drag the slider through each census.</p>
+
+<div class="popmap" data-controller="population-map" data-population-map-url-value="/assets/nc-half-population/map.json">
+  <div class="key"><span>Half the population</span><span class="dot">1,000 people</span></div>
+
+  <div class="map" data-population-map-target="map">
+    <svg viewBox="0 0 1000 380.5" role="img" aria-label="Map of North Carolina with the densest area holding half the population shaded">
+      <path class="state" data-population-map-target="state" />
+      <g data-population-map-target="regions"></g>
+      <path class="counties" data-population-map-target="counties" />
+      <path class="outline" data-population-map-target="outline" />
+    </svg>
+    <canvas data-population-map-target="canvas" aria-hidden="true"></canvas>
+    <svg class="labels" viewBox="0 0 1000 380.5" data-population-map-target="labels" aria-hidden="true"></svg>
+  </div>
+  <noscript>The map needs JavaScript.</noscript>
+
+  <div class="stats" aria-live="polite">
+    <div><b class="year" data-population-map-target="year">1920</b><span>Census year</span></div>
+    <div><b data-population-map-target="population">–</b><span>State population</span></div>
+    <div><b data-population-map-target="area">–</b><span>Land area shaded</span></div>
+    <div><b data-population-map-target="countyCount">–</b><span>Largest counties needed to reach half</span></div>
+  </div>
+
+  <div class="controls">
+    <button type="button" disabled data-population-map-target="play" data-action="population-map#toggle">Play</button>
+    <div>
+      <input type="range" min="0" max="10" step="1" value="0" disabled aria-label="Census year" autocomplete="off"
+        data-population-map-target="slider" data-action="input->population-map#slide">
+      <div class="ticks" data-population-map-target="ticks" aria-hidden="true"></div>
+    </div>
+  </div>
+</div>
+
+<h2>How it works</h2>
+<p>County totals are actual census counts. Within each county, people are placed around its cities and towns, with the rest spread evenly. That density is smoothed over about 9 km, and the shaded area is the densest land that together holds half the population. Dot locations and shaded areas are therefore estimates. City figures for 2020 are 2010 counts scaled by county growth.</p>
+<p>Data: U.S. Census Bureau decennial counts, via <a href="https://andrewvanleuven.com/post/countypopulations">Andrew Van Leuven</a> (counties) and <a href="https://github.com/cestastanford/historical-us-city-populations">Stanford CESTA</a> (cities). Modern county boundaries. Inspired by an animated map shared by Andrew Dunn.</p>

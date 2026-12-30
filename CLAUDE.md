@@ -73,6 +73,7 @@ Most controllers self-start the Stimulus application with `window.Stimulus = App
 
 ### Data Files
 - `assets/terradoma/` - The Terradoma star chart (Imperium, Decline and Expanse layers as JSON + SVG), copied from the Postal Marines repo; the astromap tool reads the Imperium layer. See its README.
+- `assets/nc-half-population/` - Census map data (paths, dots, yearly stats) for the "Where Half of North Carolina Lives" post, drawn by `population_map_controller.js` and `assets/population-map.css`. See its README.
 - `assets/gendaldea*.json` - The retired Gendaldea chart, kept for reference
 - `assets/wordcount.json` - Writing progress tracking
 - Various CSV/JSON files supporting interactive tools
