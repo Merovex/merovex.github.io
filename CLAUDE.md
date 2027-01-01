@@ -20,6 +20,7 @@ bin/dev            # Shell script that runs `pnpm dev`
 pnpm jekyll       # bundle exec jekyll serve
 pnpm dev          # bundle exec jekyll serve
 pnpm build        # bundle exec jekyll build
+pnpm test         # node --test, Trade Computer rules and storage (_test/)
 ```
 
 ### Jekyll Commands
@@ -64,6 +65,7 @@ Most controllers self-start the Stimulus application with `window.Stimulus = App
 - Utility-style classes are hand-defined in `assets/site.css`; classes referenced only from JS controllers must exist there (nothing scans/generates them)
 - Calculator-style tools (travel, orbital, UWP translator) share `assets/calculator.css`: a `.calc` wrapper that breaks out of the tool column, with cards, fields, stat tiles, a big headline number and reference tables, built only on site tokens and contrast-checked to WCAG AA. Each page links it and keeps only its own diagram styles in a page `<style>` block. Reuse it for new calculators.
 - Name generators (ship names, Bloc names) share `assets/name-generator.css` (`.namegen`) and `assets/js/name_list.js` (random picks, names with Copy buttons). Reuse them for new name generators.
+- The Trade Computer keeps its rules in `assets/trade-computer/`: `data.js` (tables), `engine.js` (pure rules: no DOM, storage, clock, or `Math.random`; open rules questions are in `DEFAULTS`), and `store.js` (localStorage, validation, import/export). `trade_computer_controller.js` only draws and handles events. Its rules come from the spec's SRD tables; don't add Mongoose rules. It is Open Game Content: keep `LICENSE-OGL.md` and `_includes/ogl.txt` identical.
 - World sizes come from `assets/js/traveller_worlds.js`: the Classic, Mongoose, T5 and Cepheus size tables (gravity where the ruleset gives it, T5 gas giants converted from miles), the UWP parser, and the remembered ruleset choice. The two calculators and the UWP Translator import it.
 
 ### Jekyll Collections
@@ -95,5 +97,5 @@ Every page in `_tools/` must share the same basic view. No tool gets its own loo
 - Always check for existing Stimulus controllers before creating new ones
 - There is NO Tailwind/PostCSS pipeline. Styling is Open Props + the hand-written `assets/site.css`. If you use a utility class (e.g. `bg-amber-100`, `text-amber-900`), confirm it is defined in `assets/site.css` — otherwise add it. Nothing purges or generates CSS.
 - Jekyll builds to `_site/` directory (gitignored)
-- No formal testing framework is present
+- The only tests are for the Trade Computer: `pnpm test`, or `node --test "_test/*.test.mjs"`. Run them after changing anything in `assets/trade-computer/`
 - Site is licensed under BSD 3-Clause License

@@ -1,0 +1,401 @@
+---
+layout: tool
+order: 35
+title: Trade Computer
+description: "Run a merchant ship world to world: buy and sell speculative cargo, load freight and passengers, pay the bills, and keep the ledger."
+---
+<link rel="stylesheet" href="/assets/calculator.css">
+<link rel="stylesheet" href="/assets/trade-computer.css">
+<script type="module" src="/assets/controllers/trade_computer_controller.js"></script>
+
+<aside class="mb-4 prosed md:prose-lg">
+  <p>
+    Speculative trade for 2D6 science fiction games. Set up a ship, enter two worlds, then sell, buy, load, and jump.
+    Roll for suppliers and buyers at the table first. Ships are saved in this browser only, so export a copy now and then.
+  </p>
+</aside>
+
+<div class="calc trade" data-controller="trade-computer"
+  data-action="storage@window->trade-computer#syncTabs">
+
+  <p class="notice" data-trade-computer-target="storageNotice" role="alert" hidden></p>
+
+  <!-- SHIP BAR -->
+  <section class="card" aria-labelledby="tc-ship-heading">
+    <div class="card-head">
+      <h2 id="tc-ship-heading">Ship</h2>
+      <span class="hint" data-trade-computer-target="weeks"></span>
+    </div>
+    <div class="ship-bar">
+      <div class="field" data-trade-computer-target="shipOnly">
+        <label for="tc-ship-select">Current ship</label>
+        <select id="tc-ship-select" class="fld" data-trade-computer-target="shipSelect" data-action="change->trade-computer#selectShip"></select>
+      </div>
+      <div class="balance" data-trade-computer-target="shipOnly">
+        <span class="field-label">Credits</span>
+        <strong class="mono" data-trade-computer-target="credits"></strong>
+        <span class="overdrawn" data-trade-computer-target="overdrawn" hidden>⚠ Overdrawn</span>
+      </div>
+    </div>
+    <p data-trade-computer-target="emptyNotice" hidden>No ships yet. Create one, or import a file you exported earlier.</p>
+    <div class="chips no-print">
+      <button type="button" class="ghost" data-action="trade-computer#createShip" data-trade-computer-target="newShip">New ship</button>
+      <span class="chips" data-trade-computer-target="shipOnly">
+        <button type="button" class="ghost" data-action="trade-computer#adjustCredits">Adjust credits</button>
+        <button type="button" class="ghost" data-action="trade-computer#renameShip">Rename</button>
+        <button type="button" class="ghost" data-action="trade-computer#duplicateShip">Duplicate</button>
+        <button type="button" class="ghost" data-action="trade-computer#deleteShip">Delete</button>
+        <button type="button" class="ghost" data-action="trade-computer#exportShip">Export ship</button>
+        <button type="button" class="ghost" data-action="trade-computer#exportAll">Export all</button>
+      </span>
+      <button type="button" class="ghost" data-action="trade-computer#chooseImport">Import</button>
+      <input type="file" accept=".json,application/json" aria-label="Import ships from a file" data-trade-computer-target="importFile" data-action="change->trade-computer#importShips" hidden>
+    </div>
+  </section>
+
+  <!-- SHIP DETAILS -->
+  <details class="card" data-trade-computer-target="shipOnly details">
+    <summary><h2>Ship details</h2></summary>
+    <div class="detail-groups">
+      <fieldset>
+        <legend>Hull and crew</legend>
+        <div class="field">
+          <label for="tc-ship-cargo-capacity">Cargo capacity (tons)</label>
+          <input id="tc-ship-cargo-capacity" class="fld" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" data-field="ship.cargo_capacity"
+            data-trade-computer-target="field" data-action="input->trade-computer#edit change->trade-computer#settle">
+        </div>
+        <div class="field">
+          <label for="tc-ship-crew-size">Crew size</label>
+          <input id="tc-ship-crew-size" class="fld" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" data-field="ship.crew_size"
+            data-trade-computer-target="field" data-action="input->trade-computer#edit change->trade-computer#settle">
+        </div>
+        <div class="field">
+          <label for="tc-ship-crew-staterooms">Crew staterooms</label>
+          <input id="tc-ship-crew-staterooms" class="fld" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" data-field="ship.crew_staterooms"
+            data-trade-computer-target="field" data-action="input->trade-computer#edit change->trade-computer#settle">
+        </div>
+        <div class="field">
+          <label for="tc-ship-passenger-staterooms">Passenger staterooms</label>
+          <input id="tc-ship-passenger-staterooms" class="fld" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" data-field="ship.passenger_staterooms"
+            data-trade-computer-target="field" data-action="input->trade-computer#edit change->trade-computer#settle">
+        </div>
+        <div class="field">
+          <label for="tc-ship-low-berths">Low berths</label>
+          <input id="tc-ship-low-berths" class="fld" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" data-field="ship.low_berths"
+            data-trade-computer-target="field" data-action="input->trade-computer#edit change->trade-computer#settle">
+        </div>
+        <p class="notice" data-trade-computer-target="crewWarning" hidden></p>
+      </fieldset>
+      <fieldset>
+        <legend>Skills</legend>
+        <div class="field">
+          <label for="tc-ship-broker-skill">Broker skill</label>
+          <input id="tc-ship-broker-skill" class="fld" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" data-field="ship.broker_skill" data-optional=""
+            data-trade-computer-target="field" data-action="input->trade-computer#edit change->trade-computer#settle">
+          <span class="hint">Leave blank if untrained (−3)</span>
+        </div>
+        <div class="field">
+          <label for="tc-ship-broker-characteristic-dm">Trader’s characteristic DM</label>
+          <input id="tc-ship-broker-characteristic-dm" class="fld" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" data-field="ship.broker_characteristic_dm"
+            data-trade-computer-target="field" data-action="input->trade-computer#edit change->trade-computer#settle">
+        </div>
+        <div class="field">
+          <label for="tc-ship-steward-skill">Steward skill</label>
+          <input id="tc-ship-steward-skill" class="fld" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" data-field="ship.steward_skill" data-optional=""
+            data-trade-computer-target="field" data-action="input->trade-computer#edit change->trade-computer#settle">
+          <span class="hint">Leave blank if there is no steward</span>
+        </div>
+        <label class="check">
+          <input type="checkbox" data-field="ship.mail_eligible" data-trade-computer-target="field" data-action="change->trade-computer#edit">
+          <span>Can carry mail (armed, with a gunner aboard)</span>
+        </label>
+      </fieldset>
+      <fieldset>
+        <legend>Monthly costs</legend>
+        <div class="field">
+          <label for="tc-ship-ship-price">Ship price</label>
+          <input id="tc-ship-ship-price" class="fld" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" data-field="ship.ship_price" data-optional=""
+            data-trade-computer-target="field" data-action="input->trade-computer#edit change->trade-computer#settle">
+          <span class="hint">Optional. Calculate fills in mortgage and maintenance.</span>
+        </div>
+        <div><button type="button" class="ghost" data-action="trade-computer#calculateCosts">Calculate</button></div>
+        <div class="field">
+          <label for="tc-ship-mortgage-monthly">Mortgage per month</label>
+          <input id="tc-ship-mortgage-monthly" class="fld" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" data-field="ship.mortgage_monthly"
+            data-trade-computer-target="field" data-action="input->trade-computer#edit change->trade-computer#settle">
+        </div>
+        <div class="field">
+          <label for="tc-ship-maintenance-monthly">Maintenance per month</label>
+          <input id="tc-ship-maintenance-monthly" class="fld" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" data-field="ship.maintenance_monthly"
+            data-trade-computer-target="field" data-action="input->trade-computer#edit change->trade-computer#settle">
+        </div>
+        <div class="field">
+          <label for="tc-ship-salaries-monthly">Salaries per month</label>
+          <input id="tc-ship-salaries-monthly" class="fld" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" data-field="ship.salaries_monthly"
+            data-trade-computer-target="field" data-action="input->trade-computer#edit change->trade-computer#settle">
+          <span class="hint">Pilot 6,000 · Navigator 5,000 · Engineer 4,000 · Steward 3,000 · Medic 2,000 · Gunner or other crew 1,000</span>
+        </div>
+        <div class="field">
+          <label for="tc-ship-weeks-since-expenses">Weeks since expenses were paid</label>
+          <input id="tc-ship-weeks-since-expenses" class="fld" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" data-field="ship.weeks_since_expenses"
+            data-trade-computer-target="field" data-action="input->trade-computer#edit change->trade-computer#settle">
+        </div>
+      </fieldset>
+    </div>
+  </details>
+
+  <!-- LEG -->
+  <section class="card" aria-labelledby="tc-leg-heading" data-trade-computer-target="shipOnly">
+    <h2 id="tc-leg-heading">Leg</h2>
+    <div class="worlds">
+      <fieldset>
+        <legend>Origin</legend>
+        <div class="field">
+          <label for="tc-leg-origin-name">World name</label>
+          <input id="tc-leg-origin-name" class="fld" type="text" autocomplete="off" spellcheck="false" data-field="leg.origin_name" data-text=""
+            data-trade-computer-target="field" data-action="input->trade-computer#edit change->trade-computer#settle">
+        </div>
+        <div class="field">
+          <label for="tc-leg-origin-uwp">UWP</label>
+          <input id="tc-leg-origin-uwp" class="fld" type="text" autocomplete="off" spellcheck="false" data-field="leg.origin_uwp" data-uwp="" placeholder="A788899-C"
+            data-trade-computer-target="field" data-action="input->trade-computer#edit change->trade-computer#settle">
+        </div>
+        <ul class="codes" aria-label="Origin trade codes" data-trade-computer-target="originCodes"></ul>
+      </fieldset>
+      <fieldset>
+        <legend>Destination</legend>
+        <div class="field">
+          <label for="tc-leg-destination-name">World name</label>
+          <input id="tc-leg-destination-name" class="fld" type="text" autocomplete="off" spellcheck="false" data-field="leg.destination_name" data-text=""
+            data-trade-computer-target="field" data-action="input->trade-computer#edit change->trade-computer#settle">
+        </div>
+        <div class="field">
+          <label for="tc-leg-destination-uwp">UWP</label>
+          <input id="tc-leg-destination-uwp" class="fld" type="text" autocomplete="off" spellcheck="false" data-field="leg.destination_uwp" data-uwp="" placeholder="C867553-8"
+            data-trade-computer-target="field" data-action="input->trade-computer#edit change->trade-computer#settle">
+        </div>
+        <ul class="codes" aria-label="Destination trade codes" data-trade-computer-target="destinationCodes"></ul>
+      </fieldset>
+    </div>
+    <div class="options">
+        <div class="field">
+          <label for="tc-leg-jumps">Jumps</label>
+          <input id="tc-leg-jumps" class="fld" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" data-field="leg.jumps"
+            data-trade-computer-target="field" data-action="input->trade-computer#edit change->trade-computer#settle">
+        </div>
+        <div class="field">
+          <label for="tc-local-broker">Local broker</label>
+          <select id="tc-local-broker" class="fld" data-trade-computer-target="localBroker" data-action="change->trade-computer#hireBroker"></select>
+        </div>
+        <div class="field">
+          <label for="tc-leg-supplier-dm">Supplier DM</label>
+          <input id="tc-leg-supplier-dm" class="fld" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" data-field="leg.supplier_dm"
+            data-trade-computer-target="field" data-action="input->trade-computer#edit change->trade-computer#settle">
+          <span class="hint">Raises what you pay</span>
+        </div>
+        <div class="field">
+          <label for="tc-leg-buyer-dm">Buyer DM</label>
+          <input id="tc-leg-buyer-dm" class="fld" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" data-field="leg.buyer_dm"
+            data-trade-computer-target="field" data-action="input->trade-computer#edit change->trade-computer#settle">
+          <span class="hint">Lowers what you get</span>
+        </div>
+        <div class="field">
+          <label for="tc-leg-fuel-cost">Fuel cost</label>
+          <input id="tc-leg-fuel-cost" class="fld" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" data-field="leg.fuel_cost"
+            data-trade-computer-target="field" data-action="input->trade-computer#edit change->trade-computer#settle">
+        </div>
+        <div class="field">
+          <label for="tc-leg-port-fees">Port fees</label>
+          <input id="tc-leg-port-fees" class="fld" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" data-field="leg.port_fees"
+            data-trade-computer-target="field" data-action="input->trade-computer#edit change->trade-computer#settle">
+          <span class="hint">Cr100 covers six days</span>
+        </div>
+    </div>
+        <label class="check">
+          <input type="checkbox" data-field="leg.black_market" data-trade-computer-target="field" data-action="change->trade-computer#edit">
+          <span>Black market: include illegal goods on the next Generate</span>
+        </label>
+    <div class="row wrap">
+      <button type="button" class="primary no-print" data-action="trade-computer#generate" data-trade-computer-target="generate">Generate</button>
+      <span class="hint" data-trade-computer-target="generateHint"></span>
+    </div>
+  </section>
+
+  <p class="notice" data-trade-computer-target="staleNotice" role="alert" hidden></p>
+
+  <!-- HOLD -->
+  <section class="card" aria-labelledby="tc-hold-heading" data-trade-computer-target="shipOnly">
+    <div class="card-head">
+      <h2 id="tc-hold-heading" tabindex="-1">Hold</h2>
+      <span class="hint" data-trade-computer-target="holdSpace"></span>
+    </div>
+    <div data-trade-computer-target="hold"></div>
+    <details class="no-print" data-trade-computer-target="addGood">
+      <summary>Add goods by hand</summary>
+      <form data-action="submit->trade-computer#addGood">
+        <p class="hint">For cargo already aboard. No credits change hands.</p>
+        <div class="options">
+          <div class="field">
+            <label for="tc-add-good">Good</label>
+            <select id="tc-add-good" name="good_id" class="fld" data-trade-computer-target="addGoodSelect" data-action="change->trade-computer#pickGood"></select>
+          </div>
+          <div class="field" data-trade-computer-target="customName" hidden>
+            <label for="tc-add-name">Name</label>
+            <input id="tc-add-name" name="custom_name" class="fld" type="text" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="tc-add-base">Base price per ton</label>
+            <input id="tc-add-base" name="base_price" class="fld" type="text" inputmode="numeric" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="tc-add-tons">Tons</label>
+            <input id="tc-add-tons" name="tons" class="fld" type="text" inputmode="numeric" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="tc-add-cost">Cost per ton</label>
+            <input id="tc-add-cost" name="cost_per_ton" class="fld" type="text" inputmode="numeric" autocomplete="off" value="0">
+          </div>
+          <div class="field">
+            <label for="tc-add-from">Bought at</label>
+            <input id="tc-add-from" name="bought_at" class="fld" type="text" autocomplete="off">
+          </div>
+        </div>
+        <p class="error" role="alert" data-trade-computer-target="addGoodError" hidden></p>
+        <div><button type="submit" class="ghost">Add to hold</button></div>
+      </form>
+    </details>
+  </section>
+
+  <!-- MARKET -->
+  <section class="card" aria-labelledby="tc-market-heading" data-trade-computer-target="shipOnly">
+    <div class="card-head">
+      <h2 id="tc-market-heading" tabindex="-1">Market</h2>
+      <button type="button" class="chip no-print" aria-pressed="false" data-trade-computer-target="sortButton" data-action="trade-computer#toggleSort">Sort by margin</button>
+    </div>
+    <div data-trade-computer-target="market"></div>
+  </section>
+
+  <!-- FREIGHT AND PASSENGERS -->
+  <section class="card" aria-labelledby="tc-traffic-heading" data-trade-computer-target="shipOnly">
+    <h2 id="tc-traffic-heading">Freight and passengers</h2>
+    <p class="hint" data-trade-computer-target="trafficHint">Generate to see what’s on offer.</p>
+    <div class="loads" data-trade-computer-target="traffic">
+        <div class="load">
+          <div class="field">
+            <label for="tc-leg-freight-accepted">Freight (tons)</label>
+            <div class="row">
+              <input id="tc-leg-freight-accepted" class="fld" type="text" inputmode="numeric" autocomplete="off" data-field="leg.freight_accepted"
+                data-trade-computer-target="field" data-action="input->trade-computer#edit change->trade-computer#settle">
+              <button type="button" class="ghost" aria-label="Accept as much as fits: freight (tons)" data-action="trade-computer#acceptMost" data-trade-computer-kind-param="freight">Max</button>
+            </div>
+            <span class="hint"><span data-available="freight"></span> on offer · Cr1,000 per ton</span>
+            <p class="error" data-limit="freight" hidden></p>
+          </div>
+          <strong class="mono" data-revenue="freight"></strong>
+        </div>
+        <div class="load">
+          <div class="field">
+            <label for="tc-leg-high-accepted">High passage</label>
+            <div class="row">
+              <input id="tc-leg-high-accepted" class="fld" type="text" inputmode="numeric" autocomplete="off" data-field="leg.high_accepted"
+                data-trade-computer-target="field" data-action="input->trade-computer#edit change->trade-computer#settle">
+              <button type="button" class="ghost" aria-label="Accept as much as fits: high passage" data-action="trade-computer#acceptMost" data-trade-computer-kind-param="high">Max</button>
+            </div>
+            <span class="hint"><span data-available="high"></span> on offer · Cr10,000 per jump</span>
+            <p class="error" data-limit="high" hidden></p>
+          </div>
+          <strong class="mono" data-revenue="high"></strong>
+        </div>
+        <div class="load">
+          <div class="field">
+            <label for="tc-leg-middle-accepted">Middle passage</label>
+            <div class="row">
+              <input id="tc-leg-middle-accepted" class="fld" type="text" inputmode="numeric" autocomplete="off" data-field="leg.middle_accepted"
+                data-trade-computer-target="field" data-action="input->trade-computer#edit change->trade-computer#settle">
+              <button type="button" class="ghost" aria-label="Accept as much as fits: middle passage" data-action="trade-computer#acceptMost" data-trade-computer-kind-param="middle">Max</button>
+            </div>
+            <span class="hint"><span data-available="middle"></span> on offer · Cr8,000 per jump</span>
+            <p class="error" data-limit="middle" hidden></p>
+          </div>
+          <strong class="mono" data-revenue="middle"></strong>
+        </div>
+        <div class="load">
+          <div class="field">
+            <label for="tc-leg-low-accepted">Low passage</label>
+            <div class="row">
+              <input id="tc-leg-low-accepted" class="fld" type="text" inputmode="numeric" autocomplete="off" data-field="leg.low_accepted"
+                data-trade-computer-target="field" data-action="input->trade-computer#edit change->trade-computer#settle">
+              <button type="button" class="ghost" aria-label="Accept as much as fits: low passage" data-action="trade-computer#acceptMost" data-trade-computer-kind-param="low">Max</button>
+            </div>
+            <span class="hint"><span data-available="low"></span> on offer · Cr1,000 per jump</span>
+            <p class="error" data-limit="low" hidden></p>
+          </div>
+          <strong class="mono" data-revenue="low"></strong>
+        </div>
+      <div class="load" data-trade-computer-target="mail">
+        <div class="field">
+        <label class="check">
+          <input type="checkbox" data-field="leg.mail_accepted" data-trade-computer-target="field" data-action="change->trade-computer#edit">
+          <span>Carry mail (5 tons of cargo)</span>
+        </label>
+          <span class="hint">Cr25,000 per trip</span>
+          <p class="error" data-limit="mail" hidden></p>
+        </div>
+        <strong class="mono" data-revenue="mail"></strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUMMARY -->
+  <section class="card" aria-labelledby="tc-summary-heading" data-trade-computer-target="shipOnly">
+    <h2 id="tc-summary-heading" tabindex="-1">Summary</h2>
+    <div class="ledgers">
+      <div><h3>Capacity</h3><dl data-trade-computer-target="capacity"></dl></div>
+      <div><h3>This leg</h3><dl data-trade-computer-target="totals"></dl></div>
+      <div>
+        <h3>Monthly expenses</h3><dl data-trade-computer-target="expenses"></dl>
+        <p class="notice" data-trade-computer-target="expensesDue" hidden></p>
+        <div><button type="button" class="ghost no-print" data-action="trade-computer#payExpenses">Pay monthly expenses</button></div>
+      </div>
+    </div>
+    <ul class="blockers" aria-label="Before you can complete this leg" data-trade-computer-target="blockers"></ul>
+    <div><button type="button" class="primary no-print" data-action="trade-computer#completeLeg" data-trade-computer-target="complete">Complete leg</button></div>
+  </section>
+
+  <!-- LEDGER -->
+  <section class="card" aria-labelledby="tc-ledger-heading" data-trade-computer-target="shipOnly">
+    <div class="card-head">
+      <h2 id="tc-ledger-heading">Ledger</h2>
+      <button type="button" class="ghost no-print" data-action="trade-computer#exportCsv">Export CSV</button>
+    </div>
+    <div class="ledger" role="region" aria-labelledby="tc-ledger-heading" tabindex="0" data-trade-computer-target="ledger"></div>
+  </section>
+
+  <!-- LEGAL -->
+  <section class="card legal" aria-labelledby="tc-legal-heading">
+    <h2 id="tc-legal-heading">Legal</h2>
+    <p>
+      The trade rules here come from the Cepheus Engine System Reference Document, used under the Open Game License 1.0a.
+      Cepheus Engine and Samardan Press are the trademarks of Jason "Flynn" Kemp. This product is not affiliated with
+      Jason "Flynn" Kemp or Samardan Press.
+    </p>
+    <p>
+      Open Game Content: the goods, price, broker, trade code, freight, and passenger tables, and the rules text drawn from
+      them. The rest of this page, including its design and program code, is not Open Game Content.
+    </p>
+    <details>
+      <summary>Open Game License 1.0a, full text</summary>
+      <pre tabindex="0">{% capture ogl %}{% include ogl.txt %}{% endcapture %}{{ ogl | xml_escape }}</pre>
+    </details>
+  </section>
+
+  <p class="message" role="status" data-trade-computer-target="message"></p>
+
+  <dialog aria-labelledby="tc-dialog-title" data-trade-computer-target="dialog" data-action="close->trade-computer#dialogClosed">
+    <form method="dialog" data-action="submit->trade-computer#dialogSubmitted">
+      <h2 id="tc-dialog-title" data-trade-computer-target="dialogTitle"></h2>
+      <div class="dialog-body" data-trade-computer-target="dialogBody"></div>
+      <div class="chips" data-trade-computer-target="dialogButtons"></div>
+    </form>
+  </dialog>
+</div>

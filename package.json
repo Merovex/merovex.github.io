@@ -11,6 +11,7 @@
   "scripts": {
     "jekyll": "bundle exec jekyll serve",
     "dev": "bundle exec jekyll serve",
-    "build": "bundle exec jekyll build"
+    "build": "bundle exec jekyll build",
+    "test": "node --test \"_test/*.test.mjs\""
   }
 }
